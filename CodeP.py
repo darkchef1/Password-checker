@@ -57,5 +57,8 @@ num_lbl=Label(f,text='numbers',bg='white',fg='#b5b5b5',font=('Arial',9))
 num_lbl.grid(row=3,column=3,padx=14)
 sym_lbl=Label(f,text='Symbols',bg='white',fg='#b5b5b5',font=('Arial',9))
 sym_lbl.grid(row=3,column=4,padx=14)
-    
+
+#crack time + rate
+Label
+
 window.mainloop()
