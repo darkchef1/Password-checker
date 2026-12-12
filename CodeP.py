@@ -8,7 +8,9 @@ speed=1000000000
 common=['password','123456','qwerty','abcde','p4ssw0rd']
 
 #window1
-window = tk()
-window = title("How secure is your passwird?")
+window = Tk()
+window.title("How secure is your passwird?")
 window.geometry ('760x520') #might change
 window.config(bg='gray')
+
+window.mainloop()
