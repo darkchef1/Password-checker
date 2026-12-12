@@ -13,4 +13,7 @@ window.title("How secure is your passwird?")
 window.geometry ('760x520') #might change
 window.config(bg='gray')
 
+#title
+title=Label(window,text="How secure is your password?",bg="#1010F0",font=("Arial Black", 26),pady=18)
+title.pack(fill=X)
 window.mainloop()
