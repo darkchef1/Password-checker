@@ -33,5 +33,29 @@ def show_pw():
     else:
         e.config(show='*') #hide
 Checkbutton(f,text='show password:',variable=showit,command=show_pw,bg='white',font=('Arial',9)).grid(row=1,column=3,columnspan=2,sticky=E)
+
+# password box and raiting bar
+#color changes with rate!!!
+box=Frame(f,bg="#cccccc",padx=6,pady=6)
+box.grid(row=2,column=0,columnspan=5,sticky=W+E)
+txt = StringVar()
+e=Entry(box,textvariable=txt,show='*',font=('Arial',14,),width=52,relief=FLAT)
+e.pack(fill=X)
+
+#rating bar
+rating=Label(box,text='',bg='#cccccc',fg='white',font=('Arial',11,'bold'),pady=6)
+rating.pack(fill=X)
+
+#count adn catagoris
+count=Label(f,text="0 characters containing:",bg='white',font=('Arial',10,'bold'))
+count.grid(row=3,column=0,pady=10,sticky=W)
+low_lbl=Label(f,text='lower case',bg='white',fg='#b5b5b5',font=('Arial',9))
+low_lbl.grid(row=3,column=1,padx=14)
+up_lbl=Label(f,text='upper case',bg='white',fg='#b5b5b5',font=('Arial',9))
+up_lbl.grid(row=3,column=2,padx=14)
+num_lbl=Label(f,text='numbers',bg='white',fg='#b5b5b5',font=('Arial',9))
+num_lbl.grid(row=3,column=3,padx=14)
+sym_lbl=Label(f,text='Symbols',bg='white',fg='#b5b5b5',font=('Arial',9))
+sym_lbl.grid(row=3,column=4,padx=14)
     
 window.mainloop()
