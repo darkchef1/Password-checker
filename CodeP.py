@@ -59,6 +59,43 @@ sym_lbl=Label(f,text='Symbols',bg='white',fg='#b5b5b5',font=('Arial',9))
 sym_lbl.grid(row=3,column=4,padx=14)
 
 #crack time + rate
-Label
+Label(f,text="Time to crack password:",bg='white',font=('Arial',9)).grid(row=4,column=0,columnspan=5,pady=(10,0))
+time_lbl=Label(f,text='0 seconds',bg='white',fg='#333',font=('Arial',20),wraplength=600)
+time_lbl.grid(row=5,column=0,columnspan=5)
+review=Label(f,text='reviwre: type in the box ',bg='white',font=('Arial',9),wraplength=600)
+review.grid(row=6,column=0,columnspan=5,pady=4)
+
+#easteregg
+going=False #true is shaking
+def party(which):
+    global going
+    if going: return
+    going =True
+
+    if which=='67':
+        cols=['#ff0000','#ff8800','#ffee00','#00cc44','#aa00ff']
+    else:
+        cols=['black','#444444','black','#777777']
+
+x=window.winfo_x
+y=window.winfo_y
+
+def step(i):
+    global going
+    if i<30:
+        title.config(bg=cols[i%len(cols)])
+        window.geometry('+%d+%d'%(x+random.randint(-8,8),y+random.randint(-8,8),y+random.randint(-8.8)))
+        going=False
+    step(0) #main
+
+#logicc :(
+def update(*args):
+    pw = txt.get()
+    title.config(text="how secure is your password") #reset incase easteregg change
+
+    if len(pw)==1:
+        count.config(text="1 character containing:")
+    else:
+        count.config(text=str(len(pw))+"characters containing:")
 
 window.mainloop()
