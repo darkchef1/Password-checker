@@ -98,4 +98,77 @@ def update(*args):
     else:
         count.config(text=str(len(pw))+"characters containing:")
 
+    lower=False
+    upper=False
+    nums=False
+    sym=False
+    for c in pw:
+        if c.islower(): lower=True
+        elif c.isupper(): upper=True
+        elif c.isdigit(): nums=True
+        else: sym=True
+
+    green='#2c9e2c'
+    grey='#b5b5b5'
+    low_lbl.config(fg=green if lower else grey)
+    up_lbl.config(fg=green if upper else grey)
+    num_lbl.config(fg=green if nums else grey)
+    num_lbl.config(fg=green if sym else grey)
+
+    if pw=='':
+        box.config(bg='#cccccc'); rating.config(text=' ',bg='#cccccc')
+        time_lbl.config(text='0 seconds')
+        review.config(text='review: type something in the box')
+
+    chars=0
+    if lower: chars+=26 #a-z
+    if upper: chars+=26 #A-Z
+    if nums: chars+=10 #0-9
+    if sym: chars+=33  # all symbles
+
+    #math, total possible=chars to the power of length#
+    combos = chars**len(pw)
+    secs = combos//(speed*2)
+    bits = len(pw)*math.log2(chars)
+
+    if pw.lower() in common:
+        secs=0
+        bits=0
+
+        #turn into readable text
+        if secs<1:
+            t='instantly'
+        elif secs<60:
+            t=str(secs)+' seconds'
+        elif secs<3600:
+            t=str(secs//60)+'minutes'
+        elif secs<86400:
+            t=str(secs//3600)+' hours'
+        elif secs<31536000:
+            t=str(secs//86400)+' days'
+        else:
+            years=secs//31536000
+            if years<1000:
+                t=str(years)+' years'
+            else:
+                tril=0
+                while years>=1000000000000:
+                    years=years/1000000000000
+                    tril+=1
+                if years>=1000000000:
+                    t=str(years/1000000000)+' billion'
+                elif years>=1000000:
+                    t=str(years//100000)+' million'
+                elif years>=1000:
+                    t=str(years//1000)+ ' thousand'
+                else:
+                    t=str(years)
+                t=t+' trillion'*tril+' years'
+        if t.startswith('1 ') 
+        
+    
+    
+
+
+
 window.mainloop()
