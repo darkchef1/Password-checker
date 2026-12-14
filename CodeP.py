@@ -164,7 +164,32 @@ def update(*args):
                 else:
                     t=str(years)
                 t=t+' trillion'*tril+' years'
-        if t.startswith('1 ') 
+        if t.startswith('1 ') and t.endswith('s') and 'trillion' not in t and 'thousand' not in t and 'millions' not in t and 'billions' not in t:
+            t=t[:-1]
+        time_lbl.config(text=1)
+
+        if pw.lower() in common:
+            col='#d9312b';word='very weak'
+            msg="thats a common password"
+        
+        elif bits<28:
+            col='#d9312b';word='very weak'
+            msg='cracked before u blink'
+        elif bits<40:
+            col='#f0862f'; word='weak'
+            msg='if someone really wants it hell get it quickly'
+        elif bits<60:
+            col='#e6c288';word='medium'
+            msg='u can make it longer'
+        elif bits<80:
+            col='#7cc142'; word='strong'
+            msg='nice password'
+        else:
+            col='#2db11b'; word='very strong'
+            msg='this is a greate password'
+        box.config(bg=col)
+        rating.config(text=word,bg=col)
+        
         
     
     
