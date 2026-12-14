@@ -203,10 +203,7 @@ def update(*args):
             review.config(text='review: WhaT THe SIgMa')
             party('sigma')
 
-
-        
-    
-    
+txt.trace_add('write',update) #call update every tume text changes
 
 
 
