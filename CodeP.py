@@ -189,7 +189,21 @@ def update(*args):
             msg='this is a greate password'
         box.config(bg=col)
         rating.config(text=word,bg=col)
-        
+        review.config(text='revirew: ' + msg)
+
+        if '67' in pw: #this is last so it will overide everythinggggggg
+            title.config(text=' 676766767676766767676766767676676767667676676766767')
+            time_lbl.config(text='6? 7?')
+            review.config(text='review six sevennnnnnnn')
+            party=('67')
+        elif 'sigma' in pw.lower(): 
+            title.config(text='SIGMASIGMASIGMA HAHAAHAHAHAAHAHAHAHAHAHHAH')
+            box.config(bg='black'); rating.config(text='sigma', bg='black')
+            time_lbl.config(text='never. sigmas cannit be... cracked :)')
+            review.config(text='review: WhaT THe SIgMa')
+            party('sigma')
+
+
         
     
     
