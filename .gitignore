@@ -1,0 +1,15 @@
+# PyInstaller output
+build/
+dist/
+*.exe
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# Windows
+desktop.ini
