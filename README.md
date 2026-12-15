@@ -5,6 +5,9 @@ a cool password checker with some hidden eastereggs
 ## What it it?
 **password checker** is a super duper cool password strength checker, You type in a password and it estimates the crack time of it using brute force.
 
+## Why i built it?
+i was looking for an ez fun project, then i remembred the password checker website and wanted to make one but with easter eggs and be able to call it mine.
+
 ## how it was made?
 it was made using python in VsCode editor
 
@@ -34,7 +37,7 @@ it was made using python in VsCode editor
 2. Click it and click on "passwordcheckzip.zip"
 <img width="238" height="52" alt="image" src="https://github.com/user-attachments/assets/99b1ce59-71a4-47cd-91fa-b63f53a87889" />
 
-3. extract all, dist --> codeP --> codeP.
+3. extract all, dist --> codeP folder --> codeP.exe 
 4. ENJOY!!!!!!!!!
 
 
