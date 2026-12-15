@@ -28,7 +28,7 @@ it was made using python in VsCode editor
 
 
 # How to run?
-1. On your bottom right of the screen you can see this
+1. On your bottom right of the screen you can see this. [Or click here and go to step 3](https://github.com/darkchef1/Password-checker/releases/download/v1/passwordcheckzip.zip)
 <img width="400" height="200" alt="image" src="https://github.com/user-attachments/assets/2a7a1c09-1319-4d74-ab0a-937ee77e82b3" />
 
 2. Click it and click on "passwordcheckzip.zip"
