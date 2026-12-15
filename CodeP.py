@@ -77,16 +77,24 @@ def party(which):
     else:
         cols=['black','#444444','black','#777777']
 
-x=window.winfo_x
-y=window.winfo_y
+    x = window.winfo_x()
+    y = window.winfo_y()
 
-def step(i):
-    global going
-    if i<30:
-        title.config(bg=cols[i%len(cols)])
-        window.geometry('+%d+%d'%(x+random.randint(-8,8),y+random.randint(-8,8),y+random.randint(-8.8)))
-        going=False
-    step(0) #main
+    def step(i):
+        global going
+        pw= txt.get().lower()
+        #shake inly if triggre is in the box
+        if (which == '67' and '67' in pw) or (which == 'sigma' and 'sigma' in pw):
+            title.config(bg=cols[i % len(cols)])
+            window.geometry('+%d+%d' % (x + random.randint(-8,8), y + random.randint(-8,8)))
+            window.after(30, lambda: step(i + 1))
+        else:
+            #stop
+            title.config(bg='#1010f0')
+            window.geometry('+%d+%d' % (x,y))
+            going=False
+    step(0)
+
 
 #logicc :(
 def update(*args):
@@ -96,7 +104,7 @@ def update(*args):
     if len(pw)==1:
         count.config(text="1 character containing:")
     else:
-        count.config(text=str(len(pw))+"characters containing:")
+        count.config(text=str(len(pw))+" characters containing:")
 
     lower=False
     upper=False
@@ -113,12 +121,13 @@ def update(*args):
     low_lbl.config(fg=green if lower else grey)
     up_lbl.config(fg=green if upper else grey)
     num_lbl.config(fg=green if nums else grey)
-    num_lbl.config(fg=green if sym else grey)
+    sym_lbl.config(fg=green if sym else grey)
 
     if pw=='':
         box.config(bg='#cccccc'); rating.config(text=' ',bg='#cccccc')
         time_lbl.config(text='0 seconds')
         review.config(text='review: type something in the box')
+        return
 
     chars=0
     if lower: chars+=26 #a-z
@@ -135,75 +144,76 @@ def update(*args):
         secs=0
         bits=0
 
-        #turn into readable text
-        if secs<1:
-            t='instantly'
-        elif secs<60:
-            t=str(secs)+' seconds'
-        elif secs<3600:
-            t=str(secs//60)+'minutes'
-        elif secs<86400:
-            t=str(secs//3600)+' hours'
-        elif secs<31536000:
-            t=str(secs//86400)+' days'
+    #turn into readable text
+    if secs<1:
+        t='instantly'
+    elif secs<60:
+        t=str(secs)+' seconds'
+    elif secs<3600:
+        t=str(secs//60)+'minutes'
+    elif secs<86400:
+        t=str(secs//3600)+' hours'
+    elif secs<31536000:
+        t=str(secs//86400)+' days'
+    else:
+        years=secs//31536000
+        if years<1000:
+            t=str(years)+' years'
         else:
-            years=secs//31536000
-            if years<1000:
-                t=str(years)+' years'
+            tril=0
+            while years>=1000000000000:
+                years=years/1000000000000
+                tril+=1
+            if years>=1000000000:
+                t=str(years/1000000000)+' billion'
+            elif years>=1000000:
+                t=str(years//1000000)+' million'
+            elif years>=1000:
+                t=str(years//1000)+ ' thousand'
             else:
-                tril=0
-                while years>=1000000000000:
-                    years=years/1000000000000
-                    tril+=1
-                if years>=1000000000:
-                    t=str(years/1000000000)+' billion'
-                elif years>=1000000:
-                    t=str(years//100000)+' million'
-                elif years>=1000:
-                    t=str(years//1000)+ ' thousand'
-                else:
-                    t=str(years)
-                t=t+' trillion'*tril+' years'
-        if t.startswith('1 ') and t.endswith('s') and 'trillion' not in t and 'thousand' not in t and 'millions' not in t and 'billions' not in t:
-            t=t[:-1]
-        time_lbl.config(text=1)
+                t=str(years)
+            t=t+' trillion'*tril+' years'
+    if t.startswith('1 ') and t.endswith('s') and 'trillion' not in t and 'thousand' not in t and 'millions' not in t and 'billions' not in t:
+        t=t[:-1]
+    time_lbl.config(text=t)
 
-        if pw.lower() in common:
-            col='#d9312b';word='very weak'
-            msg="thats a common password"
-        
-        elif bits<28:
-            col='#d9312b';word='very weak'
-            msg='cracked before u blink'
-        elif bits<40:
-            col='#f0862f'; word='weak'
-            msg='if someone really wants it hell get it quickly'
-        elif bits<60:
-            col='#e6c288';word='medium'
-            msg='u can make it longer'
-        elif bits<80:
-            col='#7cc142'; word='strong'
-            msg='nice password'
-        else:
-            col='#2db11b'; word='very strong'
-            msg='this is a greate password'
-        box.config(bg=col)
-        rating.config(text=word,bg=col)
-        review.config(text='revirew: ' + msg)
+    if pw.lower() in common:
+        col='#d9312b';word='very weak'
+        msg="thats a common password"
+    
+    elif bits<28:
+        col='#d9312b';word='very weak'
+        msg='cracked before u blink'
+    elif bits<40:
+        col='#f0862f'; word='weak'
+        msg='if someone really wants it hell get it quickly'
+    elif bits<60:
+        col='#e6c288';word='medium'
+        msg='u can make it longer'
+    elif bits<80:
+        col='#7cc142'; word='strong'
+        msg='nice password'
+    else:
+        col='#2db11b'; word='very strong'
+        msg='this is a greate password'
+    box.config(bg=col)
+    rating.config(text=word,bg=col)
+    review.config(text='revirew: ' + msg)
 
-        if '67' in pw: #this is last so it will overide everythinggggggg
-            title.config(text=' 676766767676766767676766767676676767667676676766767')
-            time_lbl.config(text='6? 7?')
-            review.config(text='review six sevennnnnnnn')
-            party=('67')
-        elif 'sigma' in pw.lower(): 
-            title.config(text='SIGMASIGMASIGMA HAHAAHAHAHAAHAHAHAHAHAHHAH')
-            box.config(bg='black'); rating.config(text='sigma', bg='black')
-            time_lbl.config(text='never. sigmas cannit be... cracked :)')
-            review.config(text='review: WhaT THe SIgMa')
-            party('sigma')
+    if '67' in pw: #this is last so it will overide everythinggggggg
+        title.config(text=' 676766767676766767676766767676676767667676676766767')
+        time_lbl.config(text='6? 7?')
+        review.config(text='review six sevennnnnnnn')
+        party('67')
+    elif 'sigma' in pw.lower(): 
+        title.config(text='SIGMASIGMASIGMA HAHAAHAHAHAAHAHAHAHAHAHHAH')
+        box.config(bg='black'); rating.config(text='sigma', bg='black')
+        time_lbl.config(text='never. sigmas cannit be... cracked :)')
+        review.config(text='review: WhaT THe SIgMa')
+        party('sigma')
 
 txt.trace_add('write',update) #call update every tume text changes
+
 
 
 
