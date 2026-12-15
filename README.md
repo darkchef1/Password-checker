@@ -27,6 +27,20 @@ it was made using python in VsCode editor
 <img width="480" height="270" alt="giphy" src="https://github.com/user-attachments/assets/fcb86c48-511b-4b64-a373-c02ac99ed365" />
 
 
+# How to run?
+1. On your bottom right of the screen you can see this
+<img width="400" height="200" alt="image" src="https://github.com/user-attachments/assets/2a7a1c09-1319-4d74-ab0a-937ee77e82b3" />
+
+2. Click it and click on "passwordcheckzip.zip"
+<img width="238" height="52" alt="image" src="https://github.com/user-attachments/assets/99b1ce59-71a4-47cd-91fa-b63f53a87889" />
+
+3. extract all, dist --> codeP --> codeP.
+4. ENJOY!!!!!!!!!
+
+
+
+
+
 
 
 
